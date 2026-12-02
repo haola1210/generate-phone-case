@@ -1,7 +1,5 @@
 import {
   ChangeEvent,
-  lazy,
-  Suspense,
   useCallback,
   useEffect,
   useRef,
@@ -26,6 +24,8 @@ import {
 import { toBase64, ImageDataResolve } from "./utils";
 import pct from "../src/assets/pct.png";
 import layer3 from "../src/assets/Layer_3.png";
+import dinoLogo from "../src/assets/dino.svg";
+import kanoLogo from "../src/assets/kano.png";
 
 // const listLogo = () => {
 //   const path = 'src/assets/'
@@ -40,26 +40,15 @@ import layer3 from "../src/assets/Layer_3.png";
 
 // let listLg = listLogo();
 
-let choosenLogo: any;
-const importLogo = (logoName: LogoType) => {
-  if (logoName === "dino") {
-    return import(`../src/assets/${logoName}.svg`).then(
-      (module) => (choosenLogo = module.default)
-    );
-  }
-  if (logoName === "kano") {
-    return import(`../src/assets/${logoName}.png`).then(
-      (module) => (choosenLogo = module.default)
-    );
-  }
+type LogoType = "dino" | "kano";
+
+const LOGOS: Record<LogoType, string> = {
+  dino: dinoLogo,
+  kano: kanoLogo,
 };
 
 const Logo = ({ choosenName }: { choosenName: LogoType }) => {
-  if (!choosenLogo) {
-    throw importLogo(choosenName);
-  } else {
-    return <img src={choosenLogo} className="logo" />;
-  }
+  return <img src={LOGOS[choosenName]} alt={`${choosenName} logo`} className="logo" />;
 };
 
 const download = (image: string, { name = "img", extension = "jpg" } = {}) => {
@@ -94,8 +83,6 @@ const handleChangeImage = (
     e.target.value = "";
   }
 };
-
-type LogoType = "dino" | "kano";
 
 function App() {
   const [image, setImage] = useState<null | string>(null);
@@ -351,9 +338,7 @@ function App() {
             <div className="dark2"></div>
             <div className="light2"></div>
 
-            <Suspense fallback={<div>Loading...</div>}>
-              <Logo choosenName={logo} />
-            </Suspense>
+            <Logo choosenName={logo} />
           </div>
         </div>
         <div className="bg-container">
