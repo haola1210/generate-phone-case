@@ -8,7 +8,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "@emotion/react": "^11.9.0",
@@ -16,12 +16,10 @@
     "@mui/icons-material": "^5.8.0",
     "@mui/material": "^5.8.0",
     "dom-to-image-more": "^2.10.1",
-    "html2canvas": "^1.4.1",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-easy-crop": "^4.2.0",
-    "react-router-dom": "^6.3.0",
-    "use-react-screenshot": "^3.0.0"
+    "react-router-dom": "^6.3.0"
   },
   "devDependencies": {
     "@types/react": "^18.0.0",
