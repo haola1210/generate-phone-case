@@ -41,10 +41,18 @@ import layer3 from "../src/assets/Layer_3.png";
 // let listLg = listLogo();
 
 let choosenLogo: any;
-const importLogo = (logoName: LogoType) =>
-  import(`../src/assets/${logoName}.svg`).then(
-    (module) => (choosenLogo = module.default)
-  );
+const importLogo = (logoName: LogoType) => {
+  if (logoName === "dino") {
+    return import(`../src/assets/${logoName}.svg`).then(
+      (module) => (choosenLogo = module.default)
+    );
+  }
+  if (logoName === "kano") {
+    return import(`../src/assets/${logoName}.png`).then(
+      (module) => (choosenLogo = module.default)
+    );
+  }
+};
 
 const Logo = ({ choosenName }: { choosenName: LogoType }) => {
   if (!choosenLogo) {
@@ -87,7 +95,7 @@ const handleChangeImage = (
   }
 };
 
-type LogoType = "dino";
+type LogoType = "dino" | "kano";
 
 function App() {
   const [image, setImage] = useState<null | string>(null);
@@ -99,7 +107,7 @@ function App() {
     h: 0,
   });
   // const [bgImage, setBgImage] = useState<null | InstanceType<typeof Image>>(null)
-  const [logo, changeLogo] = useState<LogoType>("dino");
+  const [logo, changeLogo] = useState<LogoType>("kano");
   const handleChangeLogo = (event: SelectChangeEvent<LogoType>) => {
     changeLogo(event.target.value as LogoType);
   };
@@ -123,11 +131,18 @@ function App() {
 
   const onCropComplete = useCallback(
     (croppedArea: Area, croppedAreaPixels: Area) => {
+      console.log(croppedAreaPixels);
       if (canvasRef && canvasRef.current && image && imgRef.current) {
         const ctx = canvasRef.current.getContext("2d");
 
+        console.log("Before resize:");
+        console.log(canvasRef.current.width, canvasRef.current.height);
+
         canvasRef.current.width = imgRef.current.width;
         canvasRef.current.height = imgRef.current.height;
+
+        console.log("After resize:");
+        console.log(canvasRef.current.width, canvasRef.current.height);
 
         const w = canvasRef.current.width;
         const h = canvasRef.current.height;
@@ -251,8 +266,10 @@ function App() {
             cropShape="rect"
             objectFit="contain"
             cropSize={{
-              width: 223,
-              height: 390,
+              width: 185,
+              height: 360,
+              // width: 223,
+              // height: 390,
             }}
             onCropChange={setCrop}
             onCropComplete={onCropComplete}
@@ -291,6 +308,7 @@ function App() {
           size="small"
         >
           <MenuItem value={"dino"}>Dinotaku</MenuItem>
+          <MenuItem value={"kano"}>Kanokun</MenuItem>
         </Select>
 
         <Switch
